@@ -1,5 +1,5 @@
 # Ataque-brute-force-medusa
-Ataque de brute force com medusa dentro de um ambientecontrolado, utilizando o kali linux e o metasploitable
+Ataque de brute force com medusa dentro de um ambiente controlado, utilizando o kali linux e o metasploitable
 
 
 
