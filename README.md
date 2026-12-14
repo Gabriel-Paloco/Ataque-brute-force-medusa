@@ -479,14 +479,15 @@ Explicação: A captura ainda apresenta resultados da enumeração de usuários 
 <img width="1111" height="1036" alt="WhatsApp Image 2026-12-05 at 21 24 43" src="https://github.com/user-attachments/assets/dab24309-7ed4-4ce3-a98f-3c80b65da37f" />
 
 
-Comando associado: echo -e "user\nmsfadmin\nservice" > smb_users.txt\n\necho -e "password\n123456\nWelcome123\nmsfadmin" > senhas.spray.txt\n\nmedusa -h 192.168.56.103 -U smb_users.txt -P senhas.spray.txt -M smbnt -t 2 50
+Comando associado: echo -e "user\nmsfadmin\nservice" > smb_users.txt echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas.spray.txt  medusa -h 192.168.56.103 -U smb_users.txt -P senhas.spray.txt -M smbnt -t 2 50
 
 Explicação: Os comandos echo -e criam os arquivos de usuários e senhas; \n separa os itens em linhas e > grava o conteúdo. No Medusa, -h define o alvo, -U aponta para a lista de usuários, -P para a lista de senhas, -M smbnt seleciona o módulo SMB NT e -t 2 define duas tarefas simultâneas por host. O argumento final 50 aparece na captura; confira a ajuda da versão instalada antes de atribuir a ele uma função específica.
 
 
  14 – Validação com smbclient
 
-width="1108" height="1031" alt="WhatsApp Image 2026-12-05 at 21 26 50" src="https://github.com/user-attachments/assets/d99cba42-85bb-43ba-93af-ec4452c84c4d" />
+<img width="1108" height="1031" alt="WhatsApp Image 2026-12-05 at 21 26 50" src="https://github.com/user-attachments/assets/a65e6205-160d-4cb8-864c-3e743b7f4079" />
+
 
 Comando associado: smbclient -L //192.168.56.103 -U msfadmin
 
