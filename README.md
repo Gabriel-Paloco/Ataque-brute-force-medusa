@@ -1,6 +1,9 @@
 # Ataque-brute-force-medusa
 Ataque de brute force com medusa dentro de um ambientecontrolado, utilizando o kali linux e o metasploitable
 
+
+
+
 FORÇA BRUTA EM FTP:
 
 1. Configuração da rede no VirtualBox
@@ -226,6 +229,14 @@ Após a realização de todas as etapas, foi possível demonstrar, em laboratór
 8. O acesso foi confirmado manualmente por meio da mensagem 230 Login successful.
 Conclusão: o experimento demonstrou como uma política de senhas fracas pode comprometer a segurança de um serviço de autenticação. A utilização de uma senha igual ao nome do usuário facilitou sua descoberta durante o teste.
 
+
+
+
+
+
+
+
+
 AUTOMAÇÃO DE TENTATIVAS EM FORMULÁRIO WEB (DVWA):
 
 1. Preparação das listas de usuários e senhas
@@ -355,3 +366,138 @@ O DVWA foi utilizado como ambiente de testes, permitindo observar o funcionament
 O experimento também evidenciou a importância de validar os resultados de ferramentas automatizadas, pois configurações incorretas podem produzir falsos positivos.
 
 Como medidas preventivas, destacam-se a utilização de senhas fortes, limitação de tentativas consecutivas, implementação de mecanismos de bloqueio temporário, monitoramento de logs e autenticação multifator
+
+
+
+
+
+
+
+
+
+PASSWORD SPRAYING EM SMB:
+
+1 – Enumeração inicial do serviço SMB
+
+<img width="959" height="1038" alt="img1" src="https://github.com/user-attachments/assets/e28fa80b-f1cb-484f-9e18-23f962aae562" />
+
+
+Comando associado: enum4linux -a 192.168.56.103 | tee enum4_output.txt
+
+Explicação: O Enum4linux enumera informações do servidor SMB. O parâmetro -a solicita uma coleta abrangente; o IP identifica o alvo; o pipe (|) encaminha a saída ao tee, que mostra o resultado e o grava em enum4_output.txt.<img width="959" height="1038" alt="download"
+
+2 – Usuários identificados
+
+<img width="956" height="1035" alt="WhatsApp Image 2026-12-05 at 21 08 31" src="https://github.com/user-attachments/assets/b1ea055e-bd7e-4777-b4a6-adc2c0a119d6" />
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A tela apresenta contas e identificadores RID encontrados durante a enumeração. Não há um novo comando visível nesta captura.
+
+3 – Compartilhamentos SMB encontrados
+
+<img width="956" height="1034" alt="WhatsApp Image 2026-12-05 at 21 09 15" src="https://github.com/user-attachments/assets/da7843ed-8ca1-4302-8b9b-26c9700aec81" />
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A saída lista compartilhamentos como print$, tmp, opt, IPC$ e ADMIN$, além dos resultados das tentativas de mapeamento.
+
+4 – Política de senhas e grupos
+
+<img width="960" height="1040" alt="WhatsApp Image 2026-12-05 at 21 09 37" src="https://github.com/user-attachments/assets/789326ec-6cf4-459f-931c-24af0e71e373" />
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A tela mostra parâmetros da política de senhas, como comprimento mínimo e complexidade, além do início da enumeração de grupos.
+
+5 – Enumeração por RID
+
+<img width="1108" height="1032" alt="WhatsApp Image 2026-12-05 at 21 10 05" src="https://github.com/user-attachments/assets/07ab3336-70b1-454f-8a9a-499c5af60461" />
+
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A ferramenta consulta identificadores RID associados ao SID do domínio para identificar nomes de contas e grupos.
+
+ 6 – Continuação dos resultados de RID Cycling
+
+<img width="1110" height="1031" alt="WhatsApp Image 2026-12-05 at 21 11 13" src="https://github.com/user-attachments/assets/bc0e8592-c26c-4d3b-9233-7191c4384ed6" />
+
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A tela continua exibindo contas e grupos identificados pelo RID e informações adicionais do servidor.
+
+ 7 – Finalização da enumeração e abertura do arquivo
+
+<img width="1104" height="1035" alt="WhatsApp Image 2026-12-05 at 21 11 40" src="https://github.com/user-attachments/assets/af431ea5-d5a7-491a-ac8f-031fc0771f5d" />
+
+
+Comando associado: less enum4_output.txt
+
+Explicação: O less abre o arquivo para leitura no terminal. O aviso sobre possível conteúdo binário pode ocorrer porque a saída contém códigos de controle e formatação do terminal.
+
+ 8 – Visualização da saída armazenada
+
+<img width="1110" height="1035" alt="WhatsApp Image 2026-12-05 at 21 12 55" src="https://github.com/user-attachments/assets/f1f8b4ff-c327-4f7c-990e-1f678aec1f49" />
+
+
+Comando associado: Conteúdo do arquivo enum4_output.txt, aberto na etapa anterior.
+
+Explicação: A tela mostra o conteúdo salvo com sequências de controle ANSI visíveis. É uma consulta ao resultado anterior.
+
+9 – Continuação da saída de enumeração
+
+<img width="963" height="1036" alt="WhatsApp Image 2026-12-05 at 21 13 55" src="https://github.com/user-attachments/assets/e5bd9fda-11e6-4bcd-9f83-f1224be00c64" />
+
+
+Comando associado: Conteúdo do arquivo enum4_output.txt, aberto na etapa anterior.
+
+Explicação: A saída apresenta novamente informações de usuários e compartilhamentos coletadas pelo Enum4linux.
+
+ 10 – Política de senhas e grupos
+
+<img width="1112" height="1040" alt="WhatsApp Image 2026-12-05 at 21 14 38" src="https://github.com/user-attachments/assets/44c55d44-19c7-4383-b930-f2f2500b72a7" />
+
+
+Comando associado: Conteúdo da enumeração realizada pelo Enum4linux.
+
+Explicação: A imagem registra dados da política de senhas e a etapa de enumeração de grupos. Não há um comando novo visível.
+
+ 11 – Usuários e grupos identificados
+
+<img width="961" height="1034" alt="WhatsApp Image 2026-12-05 at 21 14 59" src="https://github.com/user-attachments/assets/e695341a-77e0-4ca5-9ed2-791f1c68b04e" />
+
+
+Comando associado: Conteúdo da enumeração realizada pelo Enum4linux.
+
+Explicação: A tela exibe contas locais e grupos do domínio associados aos respectivos RIDs.
+
+
+ 12 – Continuação/finalização da enumeração por RID
+
+<img width="960" height="1041" alt="WhatsApp Image 2026-12-05 at 21 15 47" src="https://github.com/user-attachments/assets/54b90e45-355f-4e23-ab87-4a251815b2af" />
+
+
+Comando associado: Saída do comando Enum4linux executado na Figura 1.
+
+Explicação: A captura ainda apresenta resultados da enumeração de usuários e grupos por RID. Não mostra a criação das listas nem a execução do Medusa.
+
+ 13 – Criação das listas e execução do Medusa
+
+<img width="1111" height="1036" alt="WhatsApp Image 2026-12-05 at 21 24 43" src="https://github.com/user-attachments/assets/dab24309-7ed4-4ce3-a98f-3c80b65da37f" />
+
+
+Comando associado: echo -e "user\nmsfadmin\nservice" > smb_users.txt\n\necho -e "password\n123456\nWelcome123\nmsfadmin" > senhas.spray.txt\n\nmedusa -h 192.168.56.103 -U smb_users.txt -P senhas.spray.txt -M smbnt -t 2 50
+
+Explicação: Os comandos echo -e criam os arquivos de usuários e senhas; \n separa os itens em linhas e > grava o conteúdo. No Medusa, -h define o alvo, -U aponta para a lista de usuários, -P para a lista de senhas, -M smbnt seleciona o módulo SMB NT e -t 2 define duas tarefas simultâneas por host. O argumento final 50 aparece na captura; confira a ajuda da versão instalada antes de atribuir a ele uma função específica.
+
+
+ 14 – Validação com smbclient
+
+width="1108" height="1031" alt="WhatsApp Image 2026-12-05 at 21 26 50" src="https://github.com/user-attachments/assets/d99cba42-85bb-43ba-93af-ec4452c84c4d" />
+
+Comando associado: smbclient -L //192.168.56.103 -U msfadmin
+
+Explicação: O smbclient interage com o serviço SMB. A opção -L solicita a listagem dos compartilhamentos; //192.168.56.103 identifica o servidor; -U msfadmin informa o usuário. Após a senha, a listagem confirma que a autenticação foi aceita.<img 
+
