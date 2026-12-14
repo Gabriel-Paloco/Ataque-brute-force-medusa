@@ -346,3 +346,12 @@ Essa informação demonstra que existe uma sessão autenticada com o usuário ad
 Diferentemente da imagem anterior, que apresentava uma falha de autenticação, aqui a aplicação permite o acesso à área interna.
 
 Objetivo: demonstrar que a autenticação foi concluída e que a aplicação disponibilizou sua área interna ao usuário autenticado.
+
+Conclusão:
+O segundo ataque teve como finalidade avaliar a segurança do mecanismo de autenticação de uma aplicação web vulnerável, utilizando o Kali Linux e a ferramenta Medusa.
+
+O DVWA foi utilizado como ambiente de testes, permitindo observar o funcionamento do formulário de login e as respostas da aplicação diante de diferentes tentativas de autenticação.
+
+O experimento também evidenciou a importância de validar os resultados de ferramentas automatizadas, pois configurações incorretas podem produzir falsos positivos.
+
+Como medidas preventivas, destacam-se a utilização de senhas fortes, limitação de tentativas consecutivas, implementação de mecanismos de bloqueio temporário, monitoramento de logs e autenticação multifator
