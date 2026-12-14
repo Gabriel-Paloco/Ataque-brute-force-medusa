@@ -225,3 +225,124 @@ Após a realização de todas as etapas, foi possível demonstrar, em laboratór
 7. Foi encontrada uma combinação válida de credenciais.
 8. O acesso foi confirmado manualmente por meio da mensagem 230 Login successful.
 Conclusão: o experimento demonstrou como uma política de senhas fracas pode comprometer a segurança de um serviço de autenticação. A utilização de uma senha igual ao nome do usuário facilitou sua descoberta durante o teste.
+
+AUTOMAÇÃO DE TENTATIVAS EM FORMULÁRIO WEB (DVWA):
+
+1. Preparação das listas de usuários e senhas
+<img width="802" height="787" alt="img1" src="https://github.com/user-attachments/assets/845166b3-eb5e-447a-8a2c-2d5386199a53" />
+
+
+Inicialmente, foram criados dois arquivos no Kali Linux para serem utilizados durante o teste de autenticação.
+
+Lista de usuários:
+echo -e 'user\nmsfadmin\nadmin\nroot' > users.txt
+
+
+O arquivo users.txt contém quatro possíveis nomes de usuários:
+- user
+- msfadmin
+- admin
+- root
+Lista de senhas:
+echo -e '123456\npassword\nqwerty\nmsfadmin' > pass.txt
+
+
+O arquivo pass.txt contém quatro possíveis senhas:
+- 123456
+- password
+- qwerty
+- msfadmin
+Objetivo: preparar as listas que serão utilizadas pela Medusa para realizar as tentativas automatizadas de autenticação no DVWA.
+
+2. Execução do teste de força bruta HTTP com Medusa
+<img width="877" height="780" alt="img2" src="https://github.com/user-attachments/assets/0e8366fe-f16f-4750-b29c-da2f0658e995" />
+
+
+
+Nesta etapa, foi utilizada a ferramenta Medusa para realizar tentativas de autenticação no formulário de login do DVWA.
+
+O comando apresentado na imagem utiliza o módulo HTTP e configura parâmetros relacionados ao formulário de autenticação.
+
+Comando identificado:
+medusa -h 192.168.56.103 -U users.txt -P pass.txt -M http \
+-m PAGE:'/dvwa/login.php' \
+-m FORM:'username=^USER^&password=^PASS^&Login=Login' \
+-m FAIL='Login failed' -t 6
+
+
+Entendendo os parâmetros:
+Parâmetro	Descrição
+-h	Endereço IP da máquina-alvo.
+-U	Arquivo contendo os usuários.
+-P	Arquivo contendo as senhas.
+-M http	Seleciona o módulo HTTP.
+-m PAGE	Define o caminho da página de autenticação.
+-m FORM	Define os campos enviados pelo formulário.
+-m FAIL	Define a mensagem utilizada para identificar falhas de autenticação.
+-t 6	Define seis tarefas paralelas.
+
+O que acontece nesta etapa?
+
+A Medusa utiliza os dados dos arquivos para realizar tentativas de autenticação no formulário web.
+
+A ferramenta substitui as variáveis ^USER^ e ^PASS^ pelos valores encontrados nas listas e envia as solicitações HTTP ao servidor.
+Análise do resultado apresentado
+A saída do terminal apresenta mensagens como:
+ACCOUNT FOUND: [http]
+Host: 192.168.56.103
+User: admin
+Password: password
+[SUCCESS]
+
+
+Também aparecem outras combinações identificadas como SUCCESS.
+
+Entretanto, há um detalhe técnico importante: o terminal apresenta repetidamente:
+WARNING: Invalid method: PAGE.
+
+
+Isso indica que a configuração do módulo HTTP possui um problema na interpretação do parâmetro PAGE.
+
+Portanto, não é possível considerar automaticamente todas as combinações exibidas como credenciais válidas. O resultado precisa ser validado no formulário web.
+
+3. Verificação de uma tentativa de autenticação malsucedida
+<img width="876" height="780" alt="img3" src="https://github.com/user-attachments/assets/8796cb12-7688-4f49-b515-eaeb6fe45d28" />
+
+
+
+Após o teste automatizado, temos a tela de autenticação do DVWA apresentando uma mensagem de falha.
+
+Na imagem, observamos:
+- Aplicação: DVWA.
+- Endereço: 192.168.56.103.
+- Página: /dvwa/login.php.
+- Usuário informado: admin.
+- Resultado: Login failed.
+Essa etapa demonstra que uma tentativa de autenticação não foi aceita pela aplicação.
+
+Objetivo: observar a resposta da aplicação quando são fornecidas credenciais incorretas.
+
+É importante destacar que essa imagem, isoladamente, não demonstra qual senha foi utilizada, pois o campo aparece mascarado.
+
+4. Confirmação do acesso à aplicação DVWA
+<img width="872" height="785" alt="img4" src="https://github.com/user-attachments/assets/81dd98ca-2065-4b66-9089-103b4ef9e01a" />
+
+
+
+Na última imagem, observamos a página inicial do DVWA após a autenticação.
+
+O principal detalhe está na parte inferior da página:
+You have logged in as 'admin'
+
+
+Também podemos observar:
+Username: admin
+Security Level: high
+PHPIDS: disabled
+
+
+Essa informação demonstra que existe uma sessão autenticada com o usuário admin.
+
+Diferentemente da imagem anterior, que apresentava uma falha de autenticação, aqui a aplicação permite o acesso à área interna.
+
+Objetivo: demonstrar que a autenticação foi concluída e que a aplicação disponibilizou sua área interna ao usuário autenticado.
