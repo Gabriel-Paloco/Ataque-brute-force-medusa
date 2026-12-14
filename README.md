@@ -299,7 +299,7 @@ Password: password
 
 Também aparecem outras combinações identificadas como SUCCESS.
 
-Entretanto, há um detalhe técnico importante: o terminal apresenta repetidamente:
+Porem, há um detalhe  importante: o terminal apresenta repetidamente:
 WARNING: Invalid method: PAGE.
 
 
