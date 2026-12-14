@@ -217,18 +217,7 @@ A mensagem 230 Login successful confirma que a autenticação foi realizada com 
 
 O prompt ftp> indica que a sessão FTP está autenticada e pronta para receber comandos.
 
-Objetivo: confirmar manualmente que as credenciais identificadas pela ferramenta Medusa são válidas.
 
-11. Resultado final do experimento
-Após a realização de todas as etapas, foi possível demonstrar, em laboratório, que:
-1. As máquinas Kali Linux e Metasploitable estavam conectadas corretamente.
-2. O endereço IP da máquina-alvo foi identificado.
-3. O Nmap identificou o serviço FTP ativo na porta 21.
-4. A conexão manual com o FTP confirmou que o serviço estava acessível.
-5. Foram criadas listas de usuários e senhas para o experimento.
-6. A ferramenta Medusa realizou as tentativas automatizadas de autenticação.
-7. Foi encontrada uma combinação válida de credenciais.
-8. O acesso foi confirmado manualmente por meio da mensagem 230 Login successful.
 Conclusão: o experimento demonstrou como uma política de senhas fracas pode comprometer a segurança de um serviço de autenticação. A utilização de uma senha igual ao nome do usuário facilitou sua descoberta durante o teste.
 
 
