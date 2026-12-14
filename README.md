@@ -489,7 +489,54 @@ Explicação: Os comandos echo -e criam os arquivos de usuários e senhas; \n se
 <img width="1108" height="1031" alt="WhatsApp Image 2026-12-05 at 21 26 50" src="https://github.com/user-attachments/assets/a65e6205-160d-4cb8-864c-3e743b7f4079" />
 
 
+
+
+
 Comando associado: smbclient -L //192.168.56.103 -U msfadmin
 
 Explicação: O smbclient interage com o serviço SMB. A opção -L solicita a listagem dos compartilhamentos; //192.168.56.103 identifica o servidor; -U msfadmin informa o usuário. Após a senha, a listagem confirma que a autenticação foi aceita.<img 
+
+Diferenças entre os três ataques simulados
+1. Força bruta em FTP
+Protocolo FTP
+O objetivo é descobrir credenciais válidas de acesso ao serviço FTP (File Transfer Protocol).
+- O ataque realiza diversas tentativas de senha para uma conta.
+- Utiliza listas de senhas ou combinações de caracteres.
+- O serviço FTP é o responsável por validar as credenciais.
+- O objetivo é conseguir autenticação no servidor FTP.
+Característica principal: testar várias senhas contra uma conta ou conjunto de contas por meio do serviço FTP.
+2. Automação de tentativas em formulário Web (DVWA)
+Aplicação Web
+Nesse cenário, o ataque é direcionado ao formulário de login da aplicação DVWA (Damn Vulnerable Web Application).
+- As tentativas são realizadas diretamente pelo formulário de autenticação.
+- Uma ferramenta automatiza o envio de requisições HTTP.
+- São testadas diferentes combinações de usuário e senha.
+- A aplicação verifica se as credenciais enviadas são válidas.
+Característica principal: automatizar o preenchimento e envio de credenciais por meio de requisições HTTP, simulando tentativas de login de um usuário.
+3. Password Spraying em SMB com enumeração de usuários
+Protocolo SMB
+Nesse cenário, o objetivo é identificar contas existentes e verificar se utilizam senhas fracas ou previsíveis.
+- Primeiro, ocorre a enumeração de usuários do serviço SMB.
+- Depois, são identificadas contas que poderão ser utilizadas no teste.
+- Uma mesma senha é testada contra várias contas.
+- O objetivo é encontrar contas com credenciais vulneráveis.
+Característica principal: testar uma mesma senha em diferentes usuários, em vez de testar muitas senhas em uma única conta.
+
+2. Comparação dos três ataques
+Característica	FTP	DVWA	SMB
+Alvo	Servidor FTP	Formulário Web	Servidor SMB
+Método	Força bruta	Automação de login	Password Spraying
+Comunicação	FTP	HTTP/HTTPS	SMB
+Usuários	Contas FTP	Contas da aplicação	Usuários enumerados
+Estratégia	Muitas senhas	Tentativas automatizadas	Uma senha em várias contas
+
+3. Lista de comandos e ferramentas
+Com base nas capturas que você enviou, consigo identificar os comandos utilizados na parte de SMB:
+Comando	Finalidade
+enum4linux -a	Enumeração de usuários, grupos e compartilhamentos SMB.
+tee enum4_output.txt	Salvar os resultados da enumeração.
+less enum4_output.txt	Consultar os resultados salvos.
+echo -e	Criar arquivos de usuários e senhas.
+medusa	Automatizar tentativas de autenticação SMB.
+smbclient -L	Consultar compartilhamentos SMB.
 
