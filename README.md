@@ -49,6 +49,7 @@ O comando ping utiliza mensagens ICMP para verificar se existe comunicação com
 
 O parâmetro -c 3 determina que sejam enviados três pacotes.
 <img width="797" height="844" alt="img4" src="https://github.com/user-attachments/assets/7c1eb2db-4280-4472-b81e-499638ff034b" />
+
 – Comunicação confirmada
 O resultado apresentado foi:
 - 3 pacotes transmitidos.
